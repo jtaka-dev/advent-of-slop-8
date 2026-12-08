@@ -1,0 +1,507 @@
+:root {
+  --paper: #f6f1e5;
+  --card: #fffcf4;
+  --ink: #26221d;
+  --muted: #8f8779;
+  --line: #e3dac6;
+  --ghost: #eadfc9;
+  --accent: #b8232f;
+  --accent-dark: #961d27;
+  --accent-soft: #f9e7e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 40px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #fbf7ec 0%, var(--paper) 58%, #efe7d4 100%);
+  color: var(--ink);
+  font-family: 'Zen Maru Gothic', 'Hiragana Maru', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(94vw, 520px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 18px 22px 22px;
+  box-shadow:
+    0 1px 2px rgb(38 34 29 / 0.06),
+    0 24px 60px -28px rgb(38 34 29 / 0.4);
+}
+
+/* ------------------------------------------------------------------------- top */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  border: 1.5px solid var(--line);
+  background: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.position {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------------ stage */
+
+.stage {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.stage svg {
+  display: block;
+  width: min(100%, 46svh, 440px);
+  height: auto;
+  margin-inline: auto;
+}
+
+/* The readout and controls flow as ordinary blocks until a short, wide screen
+   moves them into a column of their own (see the media query at the end). */
+.side {
+  display: contents;
+}
+
+.guides rect {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.guides line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+}
+
+.ghost {
+  fill: none;
+  stroke: var(--ghost);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.badge.on {
+  opacity: 1;
+}
+
+.badge circle {
+  fill: var(--accent);
+}
+
+.badge text {
+  fill: #fff;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.arrow {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.arrow.on {
+  opacity: 1;
+}
+
+.arrow path {
+  fill: var(--accent);
+}
+
+#pen {
+  fill: var(--accent);
+}
+
+/* ---------------------------------------------------------------------- readout */
+
+.readout {
+  text-align: center;
+  margin-top: 14px;
+}
+
+.romaji {
+  font-size: clamp(2.2rem, 9vw, 3rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.stroke-count {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------- controls */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.nav,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spk {
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+  vertical-align: -0.18em;
+}
+
+.round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.round:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.round:active {
+  transform: scale(0.94);
+}
+
+.pill {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, transform 0.15s, background 0.15s;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill.accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pill.accent:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+
+.pill.accent.speaking {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(184 35 47 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgb(184 35 47 / 0);
+  }
+}
+
+.voice-note {
+  margin: 12px 4px 0;
+  text-align: center;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.hint {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------- menu */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000; /* under the Advent badge */
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(38 34 29 / 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-panel {
+  width: min(94vw, 620px);
+  max-height: min(86svh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 30px 80px -30px rgb(38 34 29 / 0.55);
+}
+
+.sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sheet-top h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.grid {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 4.8em 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.row-label {
+  text-align: right;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.15;
+}
+
+.row-label span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf7;
+  padding: 8px 2px 6px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+
+.cell:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cell .kana {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cell .ro {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cell.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cell.current .ro {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------- small screens */
+
+@media (max-width: 420px) {
+  .card {
+    padding: 14px 14px 18px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .pill {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .cells {
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  }
+
+  .grid-row {
+    grid-template-columns: 4.2em 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Wide but short screens — laptops, landscape phones: the readout beside the
+   board, so the whole card fits without scrolling. */
+@media (min-width: 640px) and (max-height: 820px) {
+  body {
+    padding: 44px 12px 12px;
+  }
+
+  .card {
+    width: min(94vw, 860px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+    grid-template-areas:
+      'top top'
+      'stage side';
+    column-gap: 24px;
+    align-items: center;
+  }
+
+  .top {
+    grid-area: top;
+  }
+
+  .stage {
+    grid-area: stage;
+  }
+
+  .side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stage svg {
+    width: min(100%, 60svh);
+  }
+
+  .readout {
+    margin-top: 0;
+  }
+
+  .controls {
+    flex-direction: column;
+    margin-top: 10px;
+  }
+}
